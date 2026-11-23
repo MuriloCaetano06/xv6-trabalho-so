@@ -529,22 +529,24 @@ sys_pipe(void)
   return 0;
 }
 
+// TODO: implementar as funções abaixo (utilizadas em modo KERNEL!)
+
 uint64
 sys_uname(void) {
-  // TODO: implementar!
+  // implementação
 }
 
 uint64
 sys_hostname(void) {
-  // TODO: implementar!
+  // implementação
 }
 
 uint64
 sys_ps(void) {
-  // TODO: implementar!
+  // implementação
 }
 
 uint64
 sys_free(void) {
-  // TODO: implementar!
+  // implementação
 }
