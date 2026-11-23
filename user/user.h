@@ -26,6 +26,14 @@ int pause(int);
 int uptime(void);
 int sync(void);
 
+// Novas funções que serão implementadas 
+// (alterar parâmetros quando necessário)
+
+int uname(void);
+int hostname(void);
+int ps(void);
+int free(void);
+
 // ulib.c
 int stat(const char *, struct stat *);
 char *strcpy(char *, const char *);

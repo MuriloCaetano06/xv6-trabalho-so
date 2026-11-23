@@ -43,3 +43,10 @@ entry("sbrk");
 entry("pause");
 entry("uptime");
 entry("sync");
+
+# Novas funções que serão implementadas
+
+entry("uname");
+entry("hostname");
+entry("ps");
+entry("free");
