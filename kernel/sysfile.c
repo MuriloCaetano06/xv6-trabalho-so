@@ -528,3 +528,23 @@ sys_pipe(void)
   }
   return 0;
 }
+
+uint64
+sys_uname(void) {
+  // TODO: implementar!
+}
+
+uint64
+sys_hostname(void) {
+  // TODO: implementar!
+}
+
+uint64
+sys_ps(void) {
+  // TODO: implementar!
+}
+
+uint64
+sys_free(void) {
+  // TODO: implementar!
+}
