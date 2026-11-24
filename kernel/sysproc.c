@@ -129,6 +129,6 @@ sys_getprocs(void) {
 }
 
 uint64
-sys_free(void) {
+sys_sysinfo(void) {
   // implementação
 }

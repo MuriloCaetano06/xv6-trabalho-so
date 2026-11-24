@@ -32,7 +32,7 @@ int sync(void);
 int uname(void);
 int hostname(void);
 int getprocs(void);
-int freemem(void);
+int sysinfo(void);
 
 // ulib.c
 int stat(const char *, struct stat *);

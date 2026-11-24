@@ -49,4 +49,4 @@ entry("sync");
 entry("uname");
 entry("hostname");
 entry("getprocs");
-entry("free");
+entry("sysinfo");

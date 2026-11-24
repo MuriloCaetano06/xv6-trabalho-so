@@ -27,4 +27,4 @@
 #define SYS_uname     23
 #define SYS_hostname  24
 #define SYS_getprocs  25
-#define SYS_free      26
+#define SYS_sysinfo   26
