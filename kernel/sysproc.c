@@ -124,8 +124,8 @@ sys_hostname(void) {
 }
 
 uint64
-sys_getprocs(void) {
-  // implementação
+sys_getprocs(struct proc *buffer, int max) {
+  return getprocs(buffer, max);
 }
 
 uint64
