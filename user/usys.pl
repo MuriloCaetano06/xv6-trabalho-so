@@ -48,5 +48,5 @@ entry("sync");
 
 entry("uname");
 entry("hostname");
-entry("ps");
+entry("getprocs");
 entry("free");

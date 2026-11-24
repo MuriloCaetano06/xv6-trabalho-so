@@ -124,7 +124,7 @@ sys_hostname(void) {
 }
 
 uint64
-sys_ps(void) {
+sys_getprocs(void) {
   // implementação
 }
 

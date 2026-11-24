@@ -107,7 +107,7 @@ extern uint64 sys_sync(void);
 // Novas funções que serão implementadas 
 extern uint64 sys_uname(void);
 extern uint64 sys_hostname(void);
-extern uint64 sys_ps(void);
+extern uint64 sys_getprocs(void);
 extern uint64 sys_free(void);
 
 // An array mapping syscall numbers from syscall.h
@@ -141,7 +141,7 @@ static uint64 (*syscalls[])(void) = {
   
   [SYS_uname]    = sys_uname,
   [SYS_hostname] = sys_hostname,
-  [SYS_ps]       = sys_ps,
+  [SYS_getprocs] = sys_getprocs,
   [SYS_free]     = sys_free,
   // clang-format on
 };
