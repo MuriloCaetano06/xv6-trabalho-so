@@ -701,3 +701,29 @@ procdump(void)
     printk("\n");
   }
 }
+
+void 
+getprocinfo(struct proc *p, struct procinfo *buffer) {
+  buffer->pid = p->pid;
+  buffer->ppid = p->parent ? p->parent->pid : 0;
+  buffer->state = p->state;
+  buffer->memsz = p->sz;
+  strncpy(buffer->name, p->name, sizeof(buffer->name));
+}
+
+int
+getprocs(struct procinfo *buffer, int max) {
+  int count = 0;
+  for (int i = 0; i < NPROC; i++) {
+    if (count >= max) {
+      break;
+    }
+    acquire(&proc[i].lock);
+    if (proc[i].state != UNUSED) {
+      getprocinfo(&proc[i], &buffer[count]);
+      count++;
+    }
+    release(&proc[i].lock);
+  }
+  return count;
+}
