@@ -3,10 +3,10 @@
 #include "kernel/proc.h"
 
 void
-printprocinfo(struct procinfo* pinfo) 
+printprocinfo(struct procinfo* procinfo) 
 {
   printf("PID\tPPID\tSTATE\tMEM\tNAME\n");
-  printf("%d\t%d\t%s\t%lu\t%s\n", pinfo->pid, pinfo->ppid, pinfo->state, pinfo->memsz, pinfo->name);
+  printf("%d\t%d\t%s\t%lu\t%s\n", procinfo->pid, procinfo->ppid, procinfo->state, procinfo->memsz, procinfo->name);
 }
 
 int
