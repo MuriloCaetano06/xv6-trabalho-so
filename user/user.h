@@ -31,7 +31,7 @@ int sync(void);
 
 int uname(void);
 int hostname(void);
-int getprocs(void);
+int getprocs(void*, int);
 int sysinfo(void);
 
 // ulib.c
