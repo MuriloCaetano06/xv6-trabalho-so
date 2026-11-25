@@ -702,12 +702,25 @@ procdump(void)
   }
 }
 
+char*
+getstatename(enum procstate state) {
+  switch (state) {
+    case UNUSED: return "UNUSED";
+    case USED: return "USED";
+    case SLEEPING: return "SLEEPING";
+    case RUNNABLE: return "RUNNABLE";
+    case RUNNING: return "RUNNING";
+    case ZOMBIE: return "ZOMBIE";
+    default: return "UNKNOWN";
+  }
+}
+
 void 
 getprocinfolocked(struct proc *proc, struct procinfo *buffer) 
 {
   buffer->pid = proc->pid;
   buffer->ppid = proc->parent ? proc->parent->pid : 0;
-  buffer->state = proc->state;
+  buffer->state = getstatename(proc->state);
 }
 
 int
