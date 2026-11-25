@@ -3,8 +3,9 @@
 #include "kernel/proc.h"
 
 void
-printprocinfo(struct procinfo* pinfo) {
-  printf("PID\tPPID\tSTATE\tMEMSZ\tNAME\n");
+printprocinfo(struct procinfo* pinfo) 
+{
+  printf("PID\tPPID\tSTATE\tMEM\tNAME\n");
   printf("%d\t%d\t%s\t%lu\t%s\n", pinfo->pid, pinfo->ppid, pinfo->state, pinfo->memsz, pinfo->name);
 }
 
