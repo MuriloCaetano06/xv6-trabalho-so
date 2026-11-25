@@ -124,8 +124,32 @@ sys_hostname(void) {
 }
 
 uint64
-sys_getprocs(struct proc *buffer, int max) {
-  return getprocs(buffer, max);
+sys_getprocs(void) 
+{
+  uint64 addr;
+  argaddr(0, &addr);
+
+  int max;
+  argint(1, &max);
+  if (max < 0 || max > NPROC)
+    return -1;
+  if (max == 0)
+    return 0;
+  
+  struct procinfo *buffer;
+  buffer = (struct procinfo *) kalloc();
+  if (!buffer)
+    return -1;
+
+  int nprocs = getprocs(buffer, max);
+
+  struct proc *proc = myproc();
+  if (copyout(proc->pagetable, proc->sz, addr, (char *)buffer,
+              nprocs * sizeof(*buffer)) < 0) {
+    kfree(buffer);
+    return -1;
+  }
+  return nprocs;
 }
 
 uint64
