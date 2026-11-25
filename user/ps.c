@@ -1,5 +1,4 @@
 #include "user/user.h"
-#include "kernel/types.h"
 #include "kernel/param.h"
 #include "kernel/proc.h"
 
@@ -9,14 +8,22 @@ printprocinfo(struct procinfo* pinfo) {
   printf("%d\t%d\t%d\t%lu\t%s\n", pinfo->pid, pinfo->ppid, pinfo->state, pinfo->memsz, pinfo->name);
 }
 
-int
-main (int argc, char **argv) 
-{
-  // generate a function on user mode
-  struct procinfo* procs = (struct procinfo*) malloc(NPROC * sizeof(struct procinfo));
-  int nprocs = getprocs(procs, NPROC);
-  for (int i = 0; i < nprocs; i++) {
-    printprocinfo(&procs[i]);
+struct procinfo* createbuffer() {
+  struct procinfo* buffer = (struct procinfo*)malloc(NPROC * sizeof(struct procinfo));
+  if (!buffer) {
+    printf("Error: cannot allocate memory for process info buffer.\n");
+    exit(1);
   }
+  return buffer;
+}
+
+int
+main (void) 
+{
+  struct procinfo* buffer = createbuffer();
+  int nprocs = getprocs(buffer, NPROC);
+  for (int i = 0; i < nprocs; i++)
+    printprocinfo(&buffer[i]);
+  free(buffer);
   exit(0);
 }
