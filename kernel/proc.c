@@ -720,7 +720,8 @@ getprocinfolocked(struct proc *proc, struct procinfo *buffer)
 {
   buffer->pid = proc->pid;
   buffer->ppid = proc->parent ? proc->parent->pid : 0;
-  buffer->state = getstatename(proc->state);
+  char statename[16] = getstatename(proc->state);
+  strncpy(buffer->state, statename, sizeof(buffer->state));
 }
 
 int
