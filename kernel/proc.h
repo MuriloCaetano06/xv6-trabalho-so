@@ -103,6 +103,7 @@ struct proc {
   char name[16];               // Process name (debugging)
 };
 
+// Informações necessárias para exibição de processos
 struct procinfo {
   char name[16];          // nome do processo
   int pid;                // PID do processo  
