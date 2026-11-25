@@ -716,12 +716,14 @@ getstatename(enum procstate state) {
 }
 
 void 
-getprocinfolocked(struct proc *proc, struct procinfo *buffer) 
+getprocinfo(struct proc *proc, struct procinfo *buffer) 
 {
   buffer->pid = proc->pid;
   buffer->ppid = proc->parent ? proc->parent->pid : 0;
   char statename[16] = getstatename(proc->state);
   strncpy(buffer->state, statename, sizeof(buffer->state));
+  buffer->memsz = proc->sz;
+  strncpy(buffer->name, proc->name, sizeof(buffer->name));
 }
 
 int
@@ -733,12 +735,10 @@ getprocs(struct procinfo *buffer, int max)
       break;
     acquire(&proc[i].lock);
     if (proc[i].state != UNUSED) {
-      getprocinfolocked(&proc[i], &buffer[count]);
-      release(&proc[i].lock);
-      buffer[count].memsz = proc[i].sz;
-      strncpy(buffer[count].name, proc[i].name, sizeof(buffer[count].name));
+      getprocinfo(&proc[i], &buffer[count]);
       count++;
     }
+    release(&proc[i].lock);
   }
   return count;
 }
