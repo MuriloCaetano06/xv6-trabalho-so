@@ -1,4 +1,5 @@
 #define SBRK_ERROR ((char *)-1)
+#include "kernel/sysdata.h"
 
 struct stat;
 
@@ -29,7 +30,7 @@ int sync(void);
 // Novas funções que serão implementadas 
 // (alterar parâmetros quando necessário)
 
-int uname(void);
+int uname(struct sysdata *info);
 int hostname(void);
 int getprocs(void);
 int sysinfo(void);
@@ -55,4 +56,4 @@ void printf(const char *, ...) __attribute__((format(printf, 1, 2)));
 
 // umalloc.c
 void *malloc(uint);
-void free(void);
+void free(void*);

@@ -6,6 +6,7 @@
 #include "spinlock.h"
 #include "proc.h"
 #include "vm.h"
+#include "sysdata.h"
 
 uint64
 sys_exit(void)
@@ -114,21 +115,39 @@ sys_uptime(void)
 // TODO: implementar as funções abaixo (utilizadas em modo KERNEL!)
 
 uint64
-sys_uname(void) {
-  // implementação
+sys_uname(void)  // Implementação da chamada de sistema uname
+{
+  uint64 addr;
+
+  argaddr(0, &addr);
+
+  struct sysdata info = {
+    .sysname = SYSNAME,
+    .sysversion = "xv6-riscv (commit " XV6_COMMIT ")",
+    .sysarq = SYSARCH
+  };
+
+  if (copyout(myproc()->pagetable, myproc()->sz,         // Copia os dados do espaço de kernel para o espaço de usuário
+            addr, (char *)&info, sizeof(info)) < 0)      // no caso de erro, retorna -1
+    return -1;
+
+  return 0;
 }
 
 uint64
-sys_hostname(void) {
-  // implementação
+sys_hostname(void)
+{
+  return -1;
 }
 
 uint64
-sys_getprocs(void) {
-  // implementação
+sys_getprocs(void)
+{
+  return -1;
 }
 
 uint64
-sys_sysinfo(void) {
-  // implementação
+sys_sysinfo(void)
+{
+  return -1;
 }
