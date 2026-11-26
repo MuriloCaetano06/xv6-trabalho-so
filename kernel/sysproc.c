@@ -130,5 +130,5 @@ sys_getprocs(void) {
 
 uint64
 sys_sysinfo(void) {
-  // implementação
+  return free_mem();
 }

@@ -60,6 +60,7 @@ void            ireclaim(int);
 void*           kalloc(void);
 void            kfree(void *);
 void            kinit(void);
+uint64          free_mem(void); //fução utilizada por sys_sysinfo()
 
 // log.c
 void            initlog(int, struct superblock*);
