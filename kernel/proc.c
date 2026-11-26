@@ -706,7 +706,7 @@ procdump(void)
 char*
 getstatename(enum procstate state) {
   switch (state) {
-case USED: return "USED    ";
+    case USED: return "USED    ";
     case SLEEPING: return "SLEEPING";
     case RUNNABLE: return "RUNNABLE";
     case RUNNING: return "RUNNING ";
