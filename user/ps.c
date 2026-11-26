@@ -21,7 +21,7 @@ main(void)
     fprintf(2, "ps: invalid response\n");
     exit(1);
   }
-  printf("PID\tPPID\tSTATE\tMEM\tNAME\n");
+  printf("PID\tPPID\tSTATE\t\tMEM\tNAME\n");
   for (int i = 0; i < nprocs; i++)
     printprocinfo(&buffer[i]);
   exit(0);

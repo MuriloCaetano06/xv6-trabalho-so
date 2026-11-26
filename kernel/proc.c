@@ -706,6 +706,7 @@ procdump(void)
 char*
 getstatename(enum procstate state) {
   switch (state) {
+<<<<<<< Updated upstream
     case UNUSED:    return "UNUSED";
     case USED:      return "USED";
     case SLEEPING:  return "SLEEPING";
@@ -713,6 +714,15 @@ getstatename(enum procstate state) {
     case RUNNING:   return "RUNNING";
     case ZOMBIE:    return "ZOMBIE";
     default:        return "UNKNOWN";
+=======
+    case UNUSED: return "UNUSED  ";
+    case USED: return "USED    ";
+    case SLEEPING: return "SLEEPING";
+    case RUNNABLE: return "RUNNABLE";
+    case RUNNING: return "RUNNING ";
+    case ZOMBIE: return "ZOMBIE  ";
+    default: return "UNKNOWN ";
+>>>>>>> Stashed changes
   }
 }
 
@@ -721,7 +731,7 @@ getprocinfo(struct proc *proc, struct procinfo *buffer)
 {
   buffer->pid = proc->pid;
   buffer->ppid = proc->parent ? proc->parent->pid : 0;
-  strncpy(buffer->state, getstatename(proc->state), sizeof(buffer->state));
+  strncpy(buffer->state, getstatename(proc->state), sizeof(char) * 16);
   buffer->memsz = proc->sz;
   strncpy(buffer->name, proc->name, sizeof(buffer->name));
 }
