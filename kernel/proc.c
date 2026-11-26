@@ -706,23 +706,12 @@ procdump(void)
 char*
 getstatename(enum procstate state) {
   switch (state) {
-<<<<<<< Updated upstream
-    case UNUSED:    return "UNUSED";
-    case USED:      return "USED";
-    case SLEEPING:  return "SLEEPING";
-    case RUNNABLE:  return "RUNNABLE";
-    case RUNNING:   return "RUNNING";
-    case ZOMBIE:    return "ZOMBIE";
-    default:        return "UNKNOWN";
-=======
-    case UNUSED: return "UNUSED  ";
-    case USED: return "USED    ";
+case USED: return "USED    ";
     case SLEEPING: return "SLEEPING";
     case RUNNABLE: return "RUNNABLE";
     case RUNNING: return "RUNNING ";
     case ZOMBIE: return "ZOMBIE  ";
     default: return "UNKNOWN ";
->>>>>>> Stashed changes
   }
 }
 
