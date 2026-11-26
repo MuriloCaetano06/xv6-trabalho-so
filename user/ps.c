@@ -1,6 +1,6 @@
 #include "user/user.h"
 #include "kernel/param.h"
-#include "kernel/proc.h"
+#include "kernel/procinfo.h"
 
 void
 printprocinfo(struct procinfo* procinfo) 
@@ -9,7 +9,7 @@ printprocinfo(struct procinfo* procinfo)
 }
 
 int
-main (void) 
+main(void) 
 {
   struct procinfo buffer[NPROC];
   int nprocs = getprocs(buffer, NPROC);

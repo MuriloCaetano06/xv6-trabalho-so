@@ -102,12 +102,3 @@ struct proc {
   struct inode *cwd;           // Current directory
   char name[16];               // Process name (debugging)
 };
-
-// Informações necessárias para exibição de processos
-struct procinfo {
-  char name[16];          // nome do processo
-  int pid;                // PID do processo  
-  int ppid;               // PID do processo pai
-  char state[16];         // estado do processo  
-  uint64 memsz;           // memória utilizada pelo processo
-};
