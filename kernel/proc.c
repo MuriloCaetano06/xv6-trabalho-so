@@ -733,12 +733,14 @@ getprocs(struct procinfo *buffer, int max)
   for (int i = 0; i < NPROC; i++) {
     if (count >= max) 
       break;
+    acquire(&wait_lock);
     acquire(&proc[i].lock);
     if (proc[i].state != UNUSED) {
       getprocinfo(&proc[i], &buffer[count]);
       count++;
     }
     release(&proc[i].lock);
+    release(&wait_lock);
   }
   return count;
 }
