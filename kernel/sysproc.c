@@ -149,6 +149,7 @@ sys_getprocs(void)
     kfree(buffer);
     return -1;
   }
+  kfree(buffer);
   return nprocs;
 }
 
