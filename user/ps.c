@@ -5,7 +5,6 @@
 void
 printprocinfo(struct procinfo* procinfo) 
 {
-  printf("PID\tPPID\tSTATE\tMEM\tNAME\n");
   printf("%d\t%d\t%s\t%lu\t%s\n", procinfo->pid, procinfo->ppid, procinfo->state, procinfo->memsz, procinfo->name);
 }
 
@@ -14,6 +13,7 @@ main (void)
 {
   struct procinfo buffer[NPROC];
   int nprocs = getprocs(buffer, NPROC);
+  printf("PID\tPPID\tSTATE\tMEM\tNAME\n");
   for (int i = 0; i < nprocs; i++)
     printprocinfo(&buffer[i]);
   exit(0);
