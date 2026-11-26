@@ -13,6 +13,14 @@ main (void)
 {
   struct procinfo buffer[NPROC];
   int nprocs = getprocs(buffer, NPROC);
+  if (nprocs < 0) {
+    fprintf(2, "ps: error to get process information\n");
+    exit(1);
+  }
+  if (nprocs > NPROC) {
+    fprintf(2, "ps: invalid response\n");
+    exit(1);
+  }
   printf("PID\tPPID\tSTATE\tMEM\tNAME\n");
   for (int i = 0; i < nprocs; i++)
     printprocinfo(&buffer[i]);
