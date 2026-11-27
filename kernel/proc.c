@@ -703,6 +703,7 @@ procdump(void)
   }
 }
 
+// converte os valores do enum para strings, facilitando a exibição para o usuário 
 char*
 getstatename(enum procstate state) {
   switch (state) {
@@ -728,16 +729,22 @@ getprocinfo(struct proc *proc, struct procinfo *buffer)
 int
 getprocs(struct procinfo *buffer, int max) 
 {
-  int count = 0;
+  int count = 0;  // armazena a quantidade de processos utilizados pelo xv6
   for (int i = 0; i < NPROC; i++) {
+    // se count chegar ao limite definido por max, o loop é interrompido 
+    // esta verificação impede o buffer de ser preenchido além do limite estabelecido
     if (count >= max) 
       break;
-    acquire(&wait_lock);
-    acquire(&proc[i].lock);
+
+    acquire(&wait_lock);    // adquire o lock do processo pai
+    acquire(&proc[i].lock); // adquire o lock do processo filho (processo atual)
+    
+    // se o processo não estiver sendo utilizado, o buffer recebe seus dados
     if (proc[i].state != UNUSED) {
       getprocinfo(&proc[i], &buffer[count]);
       count++;
     }
+    // libera os locks adquiridos, na ordem correta
     release(&proc[i].lock);
     release(&wait_lock);
   }

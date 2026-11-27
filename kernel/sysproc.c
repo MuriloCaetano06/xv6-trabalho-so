@@ -128,28 +128,38 @@ uint64
 sys_getprocs(void) 
 {
   uint64 addr;
-  argaddr(0, &addr);
+  // argaddr obtém o endereço de memória do buffer
+  argaddr(0, &addr);  
 
   int max;
+  // argint obtém a quantidade máxima de processos suportados para exibição
   argint(1, &max);
+  // verificação de eventuais erros na definição de max
   if (max < 0 || max > NPROC)
     return -1;
   if (max == 0)
     return 0;
   
   struct procinfo *buffer;
-  buffer = (struct procinfo *) kalloc();
+  // aloca uma página, em espaco de kernel, para o buffer
+  buffer = (struct procinfo *) kalloc(); 
+  // verifica se o buffer foi alocado corretamente
   if (!buffer)
     return -1;
 
+  // chamada de sistema, que retorna a quantidade de processos no vetor de processos do sistema
   int nprocs = getprocs(buffer, max);
 
+  // myproc() retorna um ponteiro para o processo atual, que será utilizado para a transferência de dados
   struct proc *proc = myproc();
+  // copyout copia os dados do buffer da camada de kernel para o buffer de usuário, utilizando a tabela de páginas do processo
+  // caso ocorra algum erro no processo, o buffer é liberado e a função retorna -1
   if (copyout(proc->pagetable, proc->sz, addr, (char *)buffer,
               nprocs * sizeof(*buffer)) < 0) {
     kfree(buffer);
     return -1;
   }
+  // ao final da execução da função, o buffer também deve ser liberado
   kfree(buffer);
   return nprocs;
 }

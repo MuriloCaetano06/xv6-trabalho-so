@@ -12,7 +12,11 @@ int
 main(void) 
 {
   struct procinfo buffer[NPROC];
-  int nprocs = getprocs(buffer, NPROC);
+
+  // função retorna o número de processos obtidos
+  int nprocs = getprocs(buffer, NPROC); 
+  
+  // verificação de erros na função
   if (nprocs < 0) {
     fprintf(2, "ps: error to get process information\n");
     exit(1);
