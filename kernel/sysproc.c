@@ -6,6 +6,7 @@
 #include "spinlock.h"
 #include "proc.h"
 #include "vm.h"
+#include "sysdata.h"
 
 uint64
 sys_exit(void)
@@ -115,20 +116,36 @@ sys_uptime(void)
 
 uint64
 sys_uname(void) {
-  // implementação
+  //stub
+  return -1;
 }
 
 uint64
 sys_hostname(void) {
-  // implementação
+  //stub
+  return -1;
 }
 
 uint64
 sys_getprocs(void) {
-  // implementação
+  //stub
+  return -1;
 }
 
 uint64
 sys_sysinfo(void) {
-  return free_mem();
+  sysdata meminfo = {
+    free_mem(),
+    allocable_mem()
+  };
+
+  uint64 uaddr;
+  //Coloca o primeiro argumento passado pelo usuário, no caso, 
+  //o endereço no qual o usuário espera receber o retorno, em uaddr.
+  argaddr(0, &uaddr); 
+
+  if(copyout(myproc()->pagetable, myproc()->sz, uaddr, (char *)&meminfo, sizeof(meminfo)) < 0){
+    return -1;
+  }
+  return 0;
 }
