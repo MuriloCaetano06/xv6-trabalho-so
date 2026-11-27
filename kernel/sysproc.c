@@ -6,7 +6,7 @@
 #include "spinlock.h"
 #include "proc.h"
 #include "vm.h"
-#include "sysdata.h"
+#include "sysmem.h"
 
 uint64
 sys_exit(void)
@@ -134,7 +134,7 @@ sys_getprocs(void) {
 
 uint64
 sys_sysinfo(void) {
-  sysdata meminfo = {
+  sysmem meminfo = {
     free_mem(),
     allocable_mem()
   };
