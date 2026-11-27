@@ -17,6 +17,7 @@ OBJS = \
   $K/trampoline.o \
   $K/trap.o \
   $K/syscall.o \
+  $K/sysdata.o \
   $K/sysproc.o \
   $K/bio.o \
   $K/fs.o \
@@ -81,7 +82,7 @@ CFLAGS += -fno-builtin-printf -fno-builtin-fprintf -fno-builtin-vprintf
 CFLAGS += -I.
 CFLAGS += $(shell $(CC) -fno-stack-protector -E -x c /dev/null >/dev/null 2>&1 && echo -fno-stack-protector)
 GIT_COMMIT := $(shell git rev-parse --short HEAD 2>/dev/null || echo unknown)
-CFLAGS += -DXV6_COMMIT=\"$(GIT_COMMIT)\"
+CFLAGS += -DXV6_COMMIT=\"$(GIT_COMMIT)\"      #Adiciona a macro XV6_COMMIT com o hash do commit atual do Git para rastrear a versão do código-fonte.
 
 # Disable PIE when possible (for Ubuntu 16.10 toolchain)
 ifneq ($(shell $(CC) -dumpspecs 2>/dev/null | grep -e '[^f]no-pie'),)
