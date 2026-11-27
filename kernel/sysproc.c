@@ -116,12 +116,12 @@ sys_uptime(void)
 
 uint64
 sys_uname(void) {
-  // implementação
+  return 0;
 }
 
 uint64
 sys_hostname(void) {
-  // implementação
+  return 0;
 }
 
 uint64
@@ -156,5 +156,5 @@ sys_getprocs(void)
 
 uint64
 sys_sysinfo(void) {
-  // implementação
+  return 0;
 }
