@@ -1,0 +1,4 @@
+#define HOSTNAME_GET 0
+#define HOSTNAME_SET 1
+
+#define HOSTNAME_MAX 64

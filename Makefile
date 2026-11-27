@@ -17,7 +17,6 @@ OBJS = \
   $K/trampoline.o \
   $K/trap.o \
   $K/syscall.o \
-  $K/sysdata.o \
   $K/sysproc.o \
   $K/bio.o \
   $K/fs.o \
@@ -155,6 +154,7 @@ UPROGS=\
 	$U/_dorphan\
 	$U/_sync\
 	$U/_uname\
+	$U/_hostname
 
 fs.img: mkfs/mkfs README $(UPROGS)
 	mkfs/mkfs fs.img README $(UPROGS)

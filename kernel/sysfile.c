@@ -15,6 +15,7 @@
 #include "sleeplock.h"
 #include "file.h"
 #include "fcntl.h"
+#include "hostname.h"
 
 // Fetch the nth word-sized system call argument as a file descriptor
 // and return both the descriptor and the corresponding struct file.
@@ -526,5 +527,131 @@ sys_pipe(void)
     fileclose(wf);
     return -1;
   }
+  return 0;
+}
+
+uint64
+sys_hostname(void)
+{
+  int operation;
+  uint64 name_addr;
+  char buffer[HOSTNAME_MAX];
+  int len = 0;
+  struct inode *ip;
+
+  // Obtém os argumentos da syscall
+  argint(1, &operation);
+  argaddr(0, &name_addr);
+
+  // Valida a operação
+  if (operation != HOSTNAME_GET && operation != HOSTNAME_SET)
+    return -1;
+
+  // Se for SET, copia o hostname do usuário pro kernel
+  if (operation == HOSTNAME_SET) {
+
+    // Copia o hostname do espaço de usuário para o buffer do kernel, limitado por um tamanho máximo
+    int copied = copyinstr(myproc()->pagetable, myproc()->sz, buffer, name_addr, HOSTNAME_MAX);
+
+    // Verifica se a cópia foi realizada com sucesso
+    if (copied < 0) {
+        return -1;
+    }
+
+    // Calcula o tamanho da string copiada
+    len = strlen(buffer);
+
+    // Impede que um hostname vazio seja armazenado
+    if (len == 0) {
+        return -1;
+    }
+}
+
+  // Começa uma operação no sistema de arquivos
+  begin_op();
+
+  // Localiza /hostname_data ou cria se não existir
+  ip = create("/hostname_data", T_FILE, 0, 0);
+
+  // Verifica se o inode foi criado ou localizado
+  if (ip == 0) {
+    end_op();
+    return -1;
+  }
+
+  // Garante que o inode seja um arquivo regular
+  if (ip->type != T_FILE) {
+    iunlockput(ip);
+    end_op();
+    return -1;
+  }
+
+  if (operation == HOSTNAME_SET) {
+
+    // Remove o conteúdo anterior do arquivo
+    itrunc(ip);
+
+    // Escreve o novo hostname no arquivo
+    if (writei(ip, 0, (uint64)buffer, 0, len) != len) {
+      iunlockput(ip);
+      end_op();
+      return -1;
+    }
+
+  } else {
+
+    // Inicializa o hostname com o valor padrão se estiver vazio
+    if (ip->size == 0) {
+      char default_name[] = "xv6";
+
+      // Escreve o hostname padrão no arquivo
+      int written = writei(ip, 0, (uint64)default_name, 0, 3);
+
+      // Verifica se o valor padrão foi escrito completamente
+      if (written != 3) {
+        iunlockput(ip);
+        end_op();
+        return -1;
+      }
+    }
+
+    // Verifica se o tamanho armazenado é válido
+    if (ip->size >= HOSTNAME_MAX) {
+      iunlockput(ip);
+      end_op();
+      return -1;
+    }
+
+    // Obtém o tamanho do hostname armazenado
+    len = ip->size;
+
+    // Copia o hostname do arquivo para o buffer do kernel
+    int bytes_read = readi(ip, 0, (uint64)buffer, 0, len);
+
+    // Verifica se toda a informação foi lida
+    if (bytes_read != len) {
+      iunlockput(ip);
+      end_op();
+      return -1;
+    }
+
+    // Finaliza a string com o caractere nulo
+    buffer[len] = '\0';
+
+    // Copia o hostname pro espaço de memória do processo
+      int copied = copyout(myproc()->pagetable, myproc()->sz, name_addr, buffer, len + 1);
+
+    // Verifica se a cópia para o processo foi realizada com sucesso
+    if (copied < 0) {
+      iunlockput(ip);
+      end_op();
+      return -1;
+    }
+  }
+
+  // Libera o inode e finaliza a operação no sistema de arquivos.
+  iunlockput(ip);
+  end_op();
+
   return 0;
 }

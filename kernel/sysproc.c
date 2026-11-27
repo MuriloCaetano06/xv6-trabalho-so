@@ -134,11 +134,6 @@ sys_uname(void)  // Implementação da chamada de sistema uname
   return 0;
 }
 
-uint64
-sys_hostname(void)
-{
-  return -1;
-}
 
 uint64
 sys_getprocs(void)

@@ -31,7 +31,7 @@ int sync(void);
 // (alterar parâmetros quando necessário)
 
 int uname(struct sysdata *info);
-int hostname(void);
+int hostname(char*, int);
 int getprocs(void);
 int sysinfo(void);
 
