@@ -7,6 +7,7 @@
 #include "proc.h"
 #include "procinfo.h"
 #include "vm.h"
+#include "sysmem.h"
 
 uint64
 sys_exit(void)
@@ -166,5 +167,18 @@ sys_getprocs(void)
 
 uint64
 sys_sysinfo(void) {
+  sysmem meminfo = {
+    free_mem(),
+    allocable_mem()
+  };
+
+  uint64 uaddr;
+  //Coloca o primeiro argumento passado pelo usuário, no caso, 
+  //o endereço no qual o usuário espera receber o retorno, em uaddr.
+  argaddr(0, &uaddr); 
+
+  if(copyout(myproc()->pagetable, myproc()->sz, uaddr, (char *)&meminfo, sizeof(meminfo)) < 0){
+    return -1;
+  }
   return 0;
 }
