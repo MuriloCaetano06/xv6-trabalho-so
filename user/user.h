@@ -1,5 +1,3 @@
-#include "kernel/types.h"
-
 #define SBRK_ERROR ((char *)-1)
 #include "kernel/sysdata.h"
 
@@ -34,8 +32,8 @@ int sync(void);
 
 int uname(struct sysdata *info);
 int hostname(char *, int);
-int getprocs(void *, int);
-int sysinfo(void *);
+int getprocs(void);
+int sysinfo(void);
 
 // ulib.c
 int stat(const char *, struct stat *);

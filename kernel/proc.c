@@ -4,7 +4,6 @@
 #include "riscv.h"
 #include "spinlock.h"
 #include "proc.h"
-#include "procinfo.h"
 #include "defs.h"
 
 struct cpu cpus[NCPU];
@@ -701,59 +700,4 @@ procdump(void)
     printk("%d %s %s", p->pid, state, p->name);
     printk("\n");
   }
-}
-
-// converte os valores do enum para strings, facilitando a exibição para o usuário
-char *
-getstatename(enum procstate state)
-{
-  switch (state) {
-  case USED:
-    return "USED    ";
-  case SLEEPING:
-    return "SLEEPING";
-  case RUNNABLE:
-    return "RUNNABLE";
-  case RUNNING:
-    return "RUNNING ";
-  case ZOMBIE:
-    return "ZOMBIE  ";
-  default:
-    return "UNKNOWN ";
-  }
-}
-
-void
-getprocinfo(struct proc *proc, struct procinfo *buffer)
-{
-  buffer->pid = proc->pid;
-  buffer->ppid = proc->parent ? proc->parent->pid : 0;
-  strncpy(buffer->state, getstatename(proc->state), sizeof(char) * 16);
-  buffer->memsz = proc->sz;
-  strncpy(buffer->name, proc->name, sizeof(buffer->name));
-}
-
-int
-getprocs(struct procinfo *buffer, int max)
-{
-  int count = 0; // armazena a quantidade de processos utilizados pelo xv6
-  for (int i = 0; i < NPROC; i++) {
-    // se count chegar ao limite definido por max, o loop é interrompido
-    // esta verificação impede o buffer de ser preenchido além do limite estabelecido
-    if (count >= max)
-      break;
-
-    acquire(&wait_lock);    // adquire o lock do processo pai
-    acquire(&proc[i].lock); // adquire o lock do processo filho (processo atual)
-
-    // se o processo não estiver sendo utilizado, o buffer recebe seus dados
-    if (proc[i].state != UNUSED) {
-      getprocinfo(&proc[i], &buffer[count]);
-      count++;
-    }
-    // libera os locks adquiridos, na ordem correta
-    release(&proc[i].lock);
-    release(&wait_lock);
-  }
-  return count;
 }
