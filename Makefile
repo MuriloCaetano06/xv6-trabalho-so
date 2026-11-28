@@ -154,6 +154,7 @@ UPROGS=\
 	$U/_dorphan\
 	$U/_sync\
 	$U/_ps\
+	$U/_getprocstest\
 	$U/_free\
 	$U/_sysinfotest\
 	$U/_uname\
