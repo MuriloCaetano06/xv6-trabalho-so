@@ -116,21 +116,23 @@ sys_uptime(void)
 // TODO: implementar as funções abaixo (utilizadas em modo KERNEL!)
 
 uint64
-sys_uname(void) {
+sys_uname(void)
+{
   return 0;
 }
 
 uint64
-sys_hostname(void) {
+sys_hostname(void)
+{
   return 0;
 }
 
 uint64
-sys_getprocs(void) 
+sys_getprocs(void)
 {
   uint64 addr;
   // argaddr obtém o endereço de memória do buffer
-  argaddr(0, &addr);  
+  argaddr(0, &addr);
 
   int max;
   // argint obtém a quantidade máxima de processos suportados para exibição
@@ -140,10 +142,10 @@ sys_getprocs(void)
     return -1;
   if (max == 0)
     return 0;
-  
+
   struct procinfo *buffer;
   // aloca uma página, em espaco de kernel, para o buffer
-  buffer = (struct procinfo *) kalloc(); 
+  buffer = (struct procinfo *)kalloc();
   // verifica se o buffer foi alocado corretamente
   if (!buffer)
     return -1;
@@ -166,18 +168,17 @@ sys_getprocs(void)
 }
 
 uint64
-sys_sysinfo(void) {
-  sysmem meminfo = {
-    free_mem(),
-    allocable_mem()
-  };
+sys_sysinfo(void)
+{
+  sysmem meminfo = {free_mem(), allocable_mem()};
 
   uint64 uaddr;
-  //Coloca o primeiro argumento passado pelo usuário, no caso, 
+  //Coloca o primeiro argumento passado pelo usuário, no caso,
   //o endereço no qual o usuário espera receber o retorno, em uaddr.
-  argaddr(0, &uaddr); 
+  argaddr(0, &uaddr);
 
-  if(copyout(myproc()->pagetable, myproc()->sz, uaddr, (char *)&meminfo, sizeof(meminfo)) < 0){
+  if (copyout(myproc()->pagetable, myproc()->sz, uaddr, (char *)&meminfo,
+              sizeof(meminfo)) < 0) {
     return -1;
   }
   return 0;

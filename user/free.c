@@ -2,11 +2,13 @@
 #include "kernel/sysmem.h"
 #include "user/user.h"
 
-int main(void){
+int
+main(void)
+{
   sysmem meminfo;
-  if(sysinfo(&meminfo) < 0){
+  if (sysinfo(&meminfo) < 0) {
     fprintf(2, "free: falha ao buscar sysinfo\n");
-    exit (1);
+    exit(1);
   }
 
   printf("Allocable memory: %ld bytes\n", meminfo.allocmem);

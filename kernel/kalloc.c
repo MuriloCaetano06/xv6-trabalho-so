@@ -84,7 +84,8 @@ kalloc(void)
 uint64
 free_mem(void)
 {
-  struct run *r; //struct run é um elemento de uma lista encadeada que aponta para o inicio da próxima página livre
+  struct run *
+    r; //struct run é um elemento de uma lista encadeada que aponta para o inicio da próxima página livre
   uint64 count = 0;
 
   acquire(&kmem.lock);
@@ -100,5 +101,5 @@ free_mem(void)
 uint64
 allocable_mem(void)
 {
-  return PGROUNDDOWN(PHYSTOP) - PGROUNDUP((uint64)end); 
+  return PGROUNDDOWN(PHYSTOP) - PGROUNDUP((uint64)end);
 }

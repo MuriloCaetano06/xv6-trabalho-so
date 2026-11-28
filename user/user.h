@@ -28,12 +28,12 @@ int pause(int);
 int uptime(void);
 int sync(void);
 
-// Novas funções que serão implementadas 
+// Novas funções que serão implementadas
 // (alterar parâmetros quando necessário)
 
 int uname(void);
 int hostname(void);
-int getprocs(void*, int);
+int getprocs(void *, int);
 int sysinfo(void *);
 
 // ulib.c
@@ -57,4 +57,4 @@ void printf(const char *, ...) __attribute__((format(printf, 1, 2)));
 
 // umalloc.c
 void *malloc(uint);
-void free(void*);
+void free(void *);
