@@ -3024,6 +3024,26 @@ unlinkcwd(char *s)
   }
 }
 
+static void
+run_unametest(char *s)
+{
+  char *argv[] = {"unametest", 0};
+
+  exec("unametest", argv);
+  printf("exec unametest failed\n");
+  exit(1);
+}
+
+static void
+run_hostnametest(char *s)
+{
+  char *argv[] = {"hostnametest", 0};
+
+  exec("hostnametest", argv);
+  printf("exec hostnametest failed\n");
+  exit(1);
+}
+
 struct test {
   void (*f)(char *);
   char *s;
@@ -3097,6 +3117,8 @@ struct test {
   {lazy_sbrk, "lazy_sbrk"},
   {partial_write, "partial_write"},
   {unlinkcwd, "unlinkcwd"},
+  {run_unametest, "uname"},
+  {run_hostnametest, "hostname"},
   {0, 0},
 };
 
