@@ -40,7 +40,7 @@ main(
     0) { // Se o argumento for "-a", imprime todas as informações do sistema
     printf("%s %s %s\n", info.sysname, info.sysversion, info.sysarq);
   } else { //Se o argumento não for reconhecido, imprime a mensagem de uso e sai com erro
-    printf("Uso: uname [-s|-v|-m|-a]\n");
+    printf("Usage: uname [-s|-v|-m|-a]\n");
     exit(1);
   }
   exit(0);
