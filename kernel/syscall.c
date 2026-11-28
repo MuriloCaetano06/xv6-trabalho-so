@@ -104,7 +104,7 @@ extern uint64 sys_mkdir(void);
 extern uint64 sys_close(void);
 extern uint64 sys_sync(void);
 
-// Novas funções que serão implementadas 
+// Novas funções que serão implementadas
 extern uint64 sys_uname(void);
 extern uint64 sys_hostname(void);
 extern uint64 sys_getprocs(void);

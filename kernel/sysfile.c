@@ -551,11 +551,12 @@ sys_hostname(void)
   if (operation == HOSTNAME_SET) {
 
     // Copia o hostname do espaço de usuário para o buffer do kernel, limitado por um tamanho máximo
-    int copied = copyinstr(myproc()->pagetable, myproc()->sz, buffer, name_addr, HOSTNAME_MAX);
+    int copied = copyinstr(myproc()->pagetable, myproc()->sz, buffer, name_addr,
+                           HOSTNAME_MAX);
 
     // Verifica se a cópia foi realizada com sucesso
     if (copied < 0) {
-        return -1;
+      return -1;
     }
 
     // Calcula o tamanho da string copiada
@@ -563,9 +564,9 @@ sys_hostname(void)
 
     // Impede que um hostname vazio seja armazenado
     if (len == 0) {
-        return -1;
+      return -1;
     }
-}
+  }
 
   // Começa uma operação no sistema de arquivos
   begin_op();
@@ -639,7 +640,8 @@ sys_hostname(void)
     buffer[len] = '\0';
 
     // Copia o hostname pro espaço de memória do processo
-      int copied = copyout(myproc()->pagetable, myproc()->sz, name_addr, buffer, len + 1);
+    int copied =
+      copyout(myproc()->pagetable, myproc()->sz, name_addr, buffer, len + 1);
 
     // Verifica se a cópia para o processo foi realizada com sucesso
     if (copied < 0) {

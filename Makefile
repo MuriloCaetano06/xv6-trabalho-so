@@ -154,7 +154,9 @@ UPROGS=\
 	$U/_dorphan\
 	$U/_sync\
 	$U/_uname\
-	$U/_hostname
+	$U/_hostname\
+	$U/_unametest\
+	$U/_hostnametest
 
 fs.img: mkfs/mkfs README $(UPROGS)
 	mkfs/mkfs fs.img README $(UPROGS)
