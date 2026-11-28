@@ -158,8 +158,8 @@ UPROGS=\
 	$U/_free\
 	$U/_sysinfotest\
 	$U/_uname\
-	$U/_hostname\
 	$U/_unametest\
+	$U/_hostname\
 	$U/_hostnametest
 
 fs.img: mkfs/mkfs README $(UPROGS)
