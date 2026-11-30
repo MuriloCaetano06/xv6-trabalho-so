@@ -1,9 +1,13 @@
 #include "kernel/types.h"
 #include "kernel/param.h"
 #include "kernel/procinfo.h"
+#include "kernel/riscv.h"
+#include "kernel/memlayout.h"
 #include "user/user.h"
 
 int failures = 0;
+
+int main(void);
 
 void
 testmessage(int result, const char *name)
@@ -26,6 +30,44 @@ testempty(void)
 }
 
 void
+testpointers(void)
+{
+  printf("\nTeste 2: ponteiros inválidos.\n");
+  testmessage(getprocs((void *)0, 1) == -1, "getprocs rejeita ponteiro nulo");
+  testmessage(getprocs((void *)KERNBASE, 1) == -1,
+              "getprocs rejeita endereço da região do kernel");
+  testmessage(getprocs((void *)TRAMPOLINE, 1) == -1,
+              "getprocs rejeita endereço do trampoline");
+  testmessage(getprocs((void *)TRAPFRAME, 1) == -1,
+              "getprocs rejeita endereço do trapframe");
+  testmessage(getprocs((void *)main, 1) == -1,
+              "getprocs rejeita página sem permissão de escrita");
+
+  uint64 current = (uint64)sbrk(0);
+  if (current % PGSIZE)
+    sbrk(PGSIZE - current % PGSIZE);
+  uint64 top = (uint64)sbrk(0);
+
+  testmessage(getprocs((void *)top, 1) == -1,
+              "getprocs rejeita endereço fora da região mapeada");
+  testmessage(getprocs((void *)(top - 1), 1) == -1,
+              "getprocs rejeita buffer que ultrapassa o fim da região mapeada");
+}
+
+void
+testvalidpointer(void)
+{
+  struct procinfo buffer;
+
+  printf("\nTeste 3: ponteiro válido.\n");
+  memset(&buffer, 0, sizeof(buffer));
+  int result = getprocs(&buffer, 1);
+  testmessage(result == 1 && buffer.pid > 0 && buffer.name[0] != '\0' &&
+                buffer.state[0] != '\0',
+              "getprocs preenche o buffer válido");
+}
+
+void
 testlimit(void)
 {
   struct procinfo buffer[NPROC];
@@ -35,7 +77,7 @@ testlimit(void)
     exit(1);
   }
 
-  printf("\nTeste 2: limite acima de NPROC e capacidade proc[NPROC].\n");
+  printf("\nTeste 4: limite acima de NPROC e capacidade proc[NPROC].\n");
   testmessage(getprocs(buffer, NPROC + 1) == -1,
               "getprocs rejeita um limite maior que NPROC");
 
@@ -86,6 +128,8 @@ int
 main(void)
 {
   testempty();
+  testpointers();
+  testvalidpointer();
   testlimit();
 
   printf("\n%s: %d falha(s)\n", failures ? "RESULTADO FAIL" : "RESULTADO OK",
