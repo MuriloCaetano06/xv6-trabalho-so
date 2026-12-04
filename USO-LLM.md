@@ -2,7 +2,6 @@
 
 - **Grupo / integrantes (nome e matrícula):** `Murilo Caetano - 20250015850`, `Alexandre Gabriel - 20250006019`, `Samuel Silva - 20250016104`
 - **Trabalho:** extensão do xv6 (chamadas ao sistema e programas de usuário).
-- **Commit entregue:** `681d8c0859c87f1562fdfd8806082d4fca1f9022` *Detalhe: último commit antes do commit da documentação.*
 
 ---
 

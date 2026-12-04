@@ -3,8 +3,7 @@
 - **Disciplina / turma:** `IM868 - SISTEMAS OPERACIONAIS`
 - **Integrantes (nome e matrícula):** `Murilo Caetano - 20250015850`, `Alexandre Gabriel - 20250006019`, `Samuel Silva - 20250016104`
 - **Repositório / commit-base do xv6:** `fa2ddcb7ca87a77af579380a6eafd5aff163b44f`
-- **Commit entregue:** `681d8c0859c87f1562fdfd8806082d4fca1f9022` *Detalhe: último commit antes do commit da documentação.*
-- **Data da entrega:** `27/11/2026`
+- **Data da entrega:** `04/12/2026`
 - **Declaração de uso de LLM:** ver `USO-LLM.md`
 
 ---
