@@ -160,8 +160,10 @@ UPROGS=\
 	$U/_uname\
 	$U/_unametest\
 	$U/_hostname\
+	$U/_hostnametest\
 	$U/_generaltest\
-	$U/_hostnametest
+	$U/_cmdtest\
+	
 
 fs.img: mkfs/mkfs README $(UPROGS)
 	mkfs/mkfs fs.img README $(UPROGS)
