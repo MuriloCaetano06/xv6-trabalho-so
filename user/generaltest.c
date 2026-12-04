@@ -21,14 +21,11 @@ execute(char *command, char *args[])
 int
 main(void)
 {
-  char *commandnames[] = {"sysinfotest", "unametest", "hostnametest",
-                          "getprocstest", "cmdtest","usertests"};
-  char *args[][3] = {{"sysinfotest", NULL},
-                     {"unametest", NULL},
-                     {"hostnametest", NULL},
-                     {"getprocstest", NULL},
-                     {"cmdtest", NULL},
-                     {"usertests", "-q", NULL}};
+  char *commandnames[] = {"sysinfotest",  "unametest", "hostnametest",
+                          "getprocstest", "cmdtest",   "usertests"};
+  char *args[][3] = {{"sysinfotest", NULL},  {"unametest", NULL},
+                     {"hostnametest", NULL}, {"getprocstest", NULL},
+                     {"cmdtest", NULL},      {"usertests", "-q", NULL}};
 
   for (int i = 0; i < 6; i++) {
     execute(commandnames[i], args[i]);
