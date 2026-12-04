@@ -1,22 +1,9 @@
-# README-TRABALHO — xv6 estendido
-
-> **Convenção deste documento:** tudo marcado com **`[PENDENTE]`** ainda precisa ser
-> preenchido pelo grupo (dados que só o grupo conhece). Tudo marcado com **`[VERIFICAR]`**
-> é uma afirmação que não pôde ser confirmada pelo `diff.txt` e precisa ser conferida.
-> Procure por `PENDENTE` e `VERIFICAR` antes de entregar.
-> As seções 2 a 5, a descrição dos casos da seção 7 e a seção 8 foram conferidas contra
-> o código integrado (`diff.txt`). Os resultados de execução das seções 6 e 7 (saídas,
-> contagens de memória, versões das ferramentas, `usertests`) vêm dos logs do grupo e
-> não podem ser reproduzidos a partir do diff.
-
----
-
 ## 1. Identificação
 
 - **Disciplina / turma:** `IM868 - SISTEMAS OPERACIONAIS`
 - **Integrantes (nome e matrícula):** `Murilo Caetano - 20250015850`, `Alexandre Gabriel - 20250006019`, `Samuel Silva - 20250016104`
 - **Repositório / commit-base do xv6:** `fa2ddcb7ca87a77af579380a6eafd5aff163b44f`
-- **Commit entregue:** **[PENDENTE]**
+- **Commit entregue:** `e5b564b569789c96de97d09f32050887e9cbe333` *Detalhe: último commit antes do commit da documentação.*
 - **Data da entrega:** `27/11/2026`
 - **Declaração de uso de LLM:** ver `USO-LLM.md`
 
@@ -33,7 +20,7 @@ O trabalho adiciona ao xv6 quatro programas de usuário, cada um apoiado por uma
 
 A numeração e o registro das syscalls (23 a 26) estão em `kernel/syscall.h` e `kernel/syscall.c`; as implementações ficam em `kernel/sysproc.c` (`sys_sysinfo`, `sys_uname`, `sys_getprocs`) e em `kernel/sysfile.c` (`sys_hostname`).
 
-Programas de teste: `sysinfotest` (`sysinfo`), `unametest` (`uname`), `hostnametest` (`hostname`) e `getprocstest` (`getprocs`). O teste geral / regressão é o `generaltest` (seção 7.6).
+Programas de teste: `sysinfotest` (`sysinfo`), `unametest` (`uname`), `hostnametest` (`hostname`) e `getprocstest` (`getprocs`). O `cmdtest` (responsável: `Murilo Caetano`) testa os comandos `free`, `uname`, `hostname` e `ps` pela linha de comando, via `fork`/`exec` e `pipe` (seção 7.6). O teste geral / regressão é o `generaltest` (seção 7.7).
 
 ---
 
@@ -94,11 +81,12 @@ Programas de teste: `sysinfotest` (`sysinfo`), `unametest` (`uname`), `hostnamet
 
 ### 3.5 Integração (arquivos compartilhados e gerais)
 
-- `Makefile` — além de `XV6_COMMIT` (3.2) e dos programas das seções 3.1 a 3.4, inclui `$U/_generaltest` em `UPROGS`. A linha `$K/virtio_disk.o` ganhou uma `\` ao final (inofensivo, porque a linha seguinte está vazia, mas não pertence a nenhuma extensão e pode ser revertido).
+- `Makefile` — além de `XV6_COMMIT` (3.2) e dos programas das seções 3.1 a 3.4, inclui `$U/_cmdtest` e `$U/_generaltest` em `UPROGS`. A linha `$K/virtio_disk.o` ganhou uma `\` ao final (inofensivo, porque a linha seguinte está vazia, mas não pertence a nenhuma extensão e pode ser revertido).
 - `kernel/syscall.h` e `kernel/syscall.c` — numeração e registro das quatro syscalls: `SYS_uname` 23, `SYS_hostname` 24, `SYS_getprocs` 25 e `SYS_sysinfo` 26. As entradas antigas de `syscalls[]` foram realinhadas (mudança só de espaçamento).
 - `user/user.h` — passou a incluir `kernel/types.h` e `kernel/sysdata.h` no início e declara `uname(struct sysdata *)`, `hostname(char *, int)`, `getprocs(void *, int)` e `sysinfo(void *)`.
 - `user/usys.pl` — `entry("uname")`, `entry("hostname")`, `entry("getprocs")` e `entry("sysinfo")`.
-- `user/generaltest.c` — **novo.** Executa em sequência as quatro baterias de teste e `usertests -q` (seção 7.6).
+- `user/cmdtest.c` — **novo.** Bateria de testes dos comandos `free`, `uname`, `hostname` e `ps`: executa cada programa com `fork`/`exec`, captura `stdout`/`stderr` por `pipe` e confere a saída e o código de saída (seção 7.6). Inclui `kernel/types.h`, `kernel/sysdata.h` (para `SYSARCH`) e `user/user.h`.
+- `user/generaltest.c` — **novo.** Executa em sequência as quatro baterias de syscalls, o `cmdtest` e `usertests -q` (seção 7.7).
 - `kernel/proc.h` — a única diferença é a remoção da quebra de linha final; sem efeito funcional.
 ---
 
@@ -331,7 +319,7 @@ make qemu
 - Dois avisos do linker, herdados do xv6 base e dependentes da versão do binutils, sem relação com as extensões:
   - `warning: kernel/kernel has a LOAD segment with RWX permissions`
   - `warning: user/_forktest has a LOAD segment with RWX permissions`
-- Os programas `user/_free`, `user/_sysinfotest`, `user/_uname`, `user/_unametest`, `user/_hostname`, `user/_hostnametest`, `user/_ps`, `user/_getprocstest` e `user/_generaltest` aparecem na linha do `mkfs`, na ordem de `UPROGS` (`_ps`, `_getprocstest`, `_free`, `_sysinfotest`, `_uname`, `_unametest`, `_hostname`, `_generaltest`, `_hostnametest`).
+- Os programas `user/_free`, `user/_sysinfotest`, `user/_uname`, `user/_unametest`, `user/_hostname`, `user/_hostnametest`, `user/_ps`, `user/_getprocstest`, `user/_generaltest` e `user/_cmdtest` aparecem na linha do `mkfs`, na ordem de `UPROGS` (`_ps`, `_getprocstest`, `_free`, `_sysinfotest`, `_uname`, `_unametest`, `_hostname`, `_hostnametest`, `_generaltest`, `_cmdtest`).
 - Boot esperado: `xv6 kernel is booting`, `hart 2 starting`, `hart 1 starting`, `init: starting sh` e o prompt `$`.
 
 ### 6.4 Verificação de recompilação limpa
@@ -355,15 +343,16 @@ $ sysinfotest
 $ unametest
 $ hostnametest
 $ getprocstest
+$ cmdtest
 ```
 
 Cada programa imprime os resultados dos casos e termina com
 `RESULTADO OK: 0 falha(s)` quando todos passam; em caso de falha imprime
 `RESULTADO FAIL: N falha(s)` (`sysinfotest`, `getprocstest`) ou
-`RESULTADO FALHOU: N falha(s)` (`unametest`, `hostnametest`). O código de saída
+`RESULTADO FALHOU: N falha(s)` (`unametest`, `hostnametest`, `cmdtest`). O código de saída
 é `0` em sucesso e `1` se houver falhas. `sysinfotest` e `getprocstest` imprimem
-`PASS: <descrição>` / `FAIL: <descrição>` sob o título de cada teste; `unametest`
-e `hostnametest` imprimem `Teste N: PASS - <descrição>` / `Teste N: FAIL - <descrição>`.
+`PASS: <descrição>` / `FAIL: <descrição>` sob o título de cada teste; `unametest`,
+`hostnametest` e `cmdtest` imprimem `Teste N: PASS - <descrição>` / `Teste N: FAIL - <descrição>`.
 O Teste 5 de `sysinfotest` pode demorar alguns segundos.
 
 ### 7.2 `sysinfotest` — testes
@@ -574,11 +563,61 @@ imprime `Teste N: PASS - <descrição>` ou `Teste N: FAIL - <descrição>`, segu
 
 **Resultado da bateria:** 14 PASS; `RESULTADO OK: 0 falha(s)`.
 
-### 7.6 Teste de regressão geral
+### 7.6 Testes dos comandos (`cmdtest`)
+
+Enquanto `sysinfotest`, `unametest`, `hostnametest` e `getprocstest` chamam as syscalls diretamente, o `cmdtest` (`user/cmdtest.c`) testa os **programas de usuário** `free`, `uname`, `hostname` e `ps` como um usuário os executaria no shell. Para cada caso, a função `run()` cria um `pipe`, faz `fork`, redireciona `stdout` e `stderr` do filho para o `pipe`, executa o programa com `exec` e devolve o código de saída lido por `wait`. A saída capturada (até 2047 bytes) fica no vetor global `out` e é conferida com funções próprias de comparação (`starts`, `contains` e `line_is`, esta última exige que a primeira linha seja exatamente o texto esperado).
+
+O formato de saída é o mesmo de `unametest` e `hostnametest`: `Teste N: PASS - <descrição>` ou `Teste N: FAIL - <descrição>`, seguido de `RESULTADO OK: 0 falha(s)` ou `RESULTADO FALHOU: N falha(s)`. O código de saída é `0` em sucesso e `1` se houver falhas. São 19 verificações.
+
+#### Testes 1 a 7 — `uname`
+
+- **Esperado:**
+  - sem opção e com `-s`: código `0` e primeira linha `xv6`;
+  - `-m`: código `0` e primeira linha igual a `SYSARCH`;
+  - `-v`: código `0` e saída começando com `xv6-riscv (commit `;
+  - `-a`: código `0`, saída começando com `xv6 xv6-riscv (commit ` e contendo `SYSARCH`;
+  - `-x` (opção inválida): código `1`;
+  - `-a -s` (argumentos demais): código `1`.
+- **Obtido:** PASS nos sete casos.
+- **Interpretação:** confere as quatro opções do comando e os dois caminhos de erro descritos na seção 5.2. O teste não confere o hash do commit, só o prefixo da versão, o que também vale para `uname -v` fora de um repositório Git (`commit unknown`).
+
+#### Testes 8 a 15 — `hostname`
+
+- **Esperado:**
+  - `hostname get` devolve um nome não vazio, que é guardado para restauração posterior;
+  - `hostname set cmdtest-host` sai com `0` e um novo `hostname get` devolve exatamente `cmdtest-host`;
+  - `hostname` sem argumentos, `hostname set` sem nome e `hostname foo` (operação inválida) saem com `1`;
+  - `hostname set` com 64 caracteres sai com `1`, e o nome continua `cmdtest-host` depois de todas as falhas.
+- **Obtido:** PASS nos oito casos.
+- **Interpretação:** cobre o uso válido e o inválido do comando e confirma que as falhas não alteram o nome armazenado. Ao final, o teste restaura o nome original com `hostname set`; essa restauração não é uma verificação e o seu resultado não é conferido.
+
+#### Testes 16 e 17 — `free`
+
+- **Esperado:** `free` sai com `0`, imprime `Allocable memory: ` no início da saída e uma linha `Free memory: ` com valor maior que zero e menor ou igual ao da memória alocável; `free extra` (argumento extra) também sai com `0` e imprime o mesmo formato.
+- **Obtido:** PASS nos dois casos.
+- **Interpretação:** confere o formato descrito na seção 5.1 e o invariante `freemem <= allocmem` pela saída do comando, e não pela syscall.
+
+#### Testes 18 e 19 — `ps`
+
+- **Esperado:** `ps` sai com `0`, a saída começa com `PID` e contém `init` e `RUNNING` (o próprio `ps`); `ps extra` também sai com `0` e começa com `PID`.
+- **Obtido:** PASS nos dois casos.
+- **Interpretação:** confere o cabeçalho e a presença de processos conhecidos, sem depender de PIDs ou de valores de memória, que mudam a cada execução.
+
+**Resultado da bateria:** 19 PASS; `RESULTADO OK: 0 falha(s)`.
+
+**Observações:**
+
+- O `cmdtest` altera o hostname durante a execução e o restaura ao final; se for interrompido no meio, o nome fica `cmdtest-host`.
+- A captura usa um vetor de 2048 bytes; a saída de `ps` com muitos processos seria truncada, o que não afeta os testes porque o cabeçalho, `init` e o `ps` em execução aparecem entre as primeiras linhas.
+- Para o `free`, o teste assume o prefixo fixo `Allocable memory: ` (18 caracteres) para localizar o primeiro número.
+
+---
+
+### 7.7 Teste de regressão geral
 
 O programa `generaltest` (`user/generaltest.c`) executa, em sequência, via
 `fork`/`exec`/`wait`: `sysinfotest`, `unametest`, `hostnametest`,
-`getprocstest` e `usertests -q`. Para reproduzir: `make clean && make qemu`
+`getprocstest`, `cmdtest` e `usertests -q`. Para reproduzir: `make clean && make qemu`
 e, no prompt do xv6, `$ generaltest`. O `usertests` completo foi executado
 à parte, com `$ usertests`.
 **Observação:** o `generaltest` não verifica o código de saída de cada programa (ignora o valor devolvido por `wait`) e sempre termina com `exit(0)`; a aprovação deve ser conferida lendo a saída de cada bateria (`RESULTADO OK`) e o `ALL TESTS PASSED` do `usertests`.
@@ -632,34 +671,9 @@ Regressões encontradas: nenhuma.
 ### 8.4 Gerais
 
 - Warnings do linker (seção 6.3).
-- O `generaltest` não propaga falhas: ignora o código de saída de cada programa e sempre termina com `exit(0)` (seção 7.6).
+- O `generaltest` não propaga falhas: ignora o código de saída de cada programa e sempre termina com `exit(0)` (seção 7.7).
 - Os testes imprimem `RESULTADO FAIL` (`sysinfotest`, `getprocstest`) ou `RESULTADO FALHOU` (`unametest`, `hostnametest`) em caso de falha; para automatizar a verificação, use o código de saída.
 - As mensagens dos programas misturam português e inglês (por exemplo `Uso:`/`Usage:` em `uname`, `falha ao buscar sysinfo` em `free`, `error to get process information` em `ps`).
 - `kernel/sysdata.c` contém só comentários e não faz parte de `OBJS`.
+- O `cmdtest` depende do formato exato de saída dos comandos (por exemplo, os prefixos `Allocable memory: ` e `xv6-riscv (commit `); mudar as mensagens dos programas exige atualizar o teste. A restauração do hostname original só cobre nomes de até 127 caracteres, o que é suficiente porque o limite do sistema é 63.
 
----
-
-## 9. Lista de pendências (checklist)
-
-- [ ] Matrículas de Alexandre Gabriel e Samuel Silva, e commit entregue (seção 1)
-- [ ] `USO-LLM.md`
-- [ ] Confirmar os responsáveis por `uname` e `hostname` (seção 2); o diff não informa autoria
-- [x] Arquivos de registro da syscall e `Makefile` conferidos contra o diff (seções 3.1 a 3.5)
-- [ ] Versões das ferramentas (seção 6.1); não verificáveis pelo diff
-- [ ] Verificação em cópia limpa / zip final, já com todas as partes integradas, e conferência dos programas na linha do `mkfs` (seções 6.3 e 6.4)
-- [x] Testes de `getprocs` completos: 14 verificações (seção 7.5)
-- [x] `generaltest` existe e está no `UPROGS` (seção 7.6)
-- [ ] **[VERIFICAR]** `user/usertests.c` (seção 7.6)
-- [ ] **[PENDENTE]** remover ou justificar `readmeunamehostname.md` (seção 3.5)
-- [x] Limitações das seções 8.3 e 8.4 preenchidas
-- [ ] Confirmar o comportamento parcial do `copyout` (seção 8.1, item 3)
-- [ ] Relatório em PDF com análise dos testes
-- [ ] Buscar `PENDENTE` e `VERIFICAR` neste arquivo e confirmar que não sobrou nenhum
-
-**Divergências entre texto e código (corrigidas nesta revisão):**
-
-- [x] Seção 4.1: `user/user.h` declara `int sysinfo(void *);`.
-- [x] Seção 3.4: `getprocinfo()` (e `getstatename()`); protótipo de `getprocs` em `defs.h`; `int getprocs(void *, int);` em `user.h`.
-- [x] Seção 4.4: contrato, semântica e decisões de projeto reescritos a partir do código.
-- [x] Seção 5.4: mensagens de erro do `ps` associadas às condições corretas.
-- [x] Seção 7.5, Teste 1: o limite `0` é um limite de quantidade pedida, não a ausência de processos em execução (o texto já estava correto).
